@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한빛택배 RAG 챗봇</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📦 한빛택배 안내 챗봇</h1>
+    <p>택배·물류 자료 기반 RAG + 랭그래프 에이전트</p>
+  </header>
+
+  <main>
+    <!-- 왼쪽: 자료 관리 -->
+    <section class="panel">
+      <h2>REST 1) 사전 자료 임베딩</h2>
+      <button id="btnIngest">자료 임베딩 실행</button>
+      <div id="ingestResult" class="result">아직 실행하지 않았어요.</div>
+
+      <h2>REST 2) 청크 유사도 조회</h2>
+      <div class="row">
+        <input id="searchInput" type="text" placeholder="예: 부피무게 계산식">
+        <button id="btnSearch" class="sub">검색</button>
+      </div>
+      <div id="searchResult"></div>
+    </section>
+
+    <!-- 오른쪽: 챗봇 -->
+    <section class="panel chat-panel">
+      <div class="mode">
+        <label><input type="radio" name="mode" value="/rag"> REST 3) RAG</label>
+        <label><input type="radio" name="mode" value="/chain"> REST 4) 체인</label>
+        <label><input type="radio" name="mode" value="/agent"> REST 5) 에이전트</label>
+        <label><input type="radio" name="mode" value="/pointer" checked> REST 6) 기억 에이전트</label>
+        <button id="btnReset" class="sub reset">대화 초기화</button>
+      </div>
+      <div id="threadInfo" class="thread-info"></div>
+
+      <div id="chatBox" class="chat-box">
+        <div class="msg bot">안녕하세요! 택배 요금, 포장 방법, 배송 일정에 대해 물어보세요.</div>
+      </div>
+
+      <div class="examples">
+        <span>예시 질문:</span>
+        <button class="chip">부피무게가 뭔지 설명해 주고, 40x30x30cm 3kg 상자를 제주로 보내면 요금이 얼마인지, 오늘 보내면 언제 도착하는지 알려줘</button>
+        <button class="chip">유리컵 포장 방법 알려주고, 20x20x15cm 2kg 상자 요금도 계산해 줘</button>
+        <button class="chip">파손 사고가 나면 며칠 안에 신고해야 해?</button>
+      </div>
+
+      <div class="row">
+        <input id="questionInput" type="text" placeholder="질문을 입력하세요">
+        <button id="btnAsk">보내기</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

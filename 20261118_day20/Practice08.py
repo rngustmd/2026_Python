@@ -98,11 +98,11 @@ new_tfidf = tfidf.transform( cleaned_new )
 probs = model.predict_proba( new_tfidf )
 for i in range( len(new_reviews) ) :
     pos = probs[i][1]
-    if pos >= 0.6 : 
+    if pos > 0.6 : 
         contents = '긍정'
-    elif pos <= 0.4 : 
+    elif pos < 0.4 : 
         contents = '부정'
     else :
         contents = '중립'
     print( f'리뷰: , {new_reviews[i]}' )
-    print( f'감성분석: , {contents} , 긍정확률:{ pos } , 부정확률:{ probs[i][0] } ')
+    print( f'감성분석: {contents} , 긍정확률: {pos:.4f} , 부정확률: {probs[i][0]:.4f}' )

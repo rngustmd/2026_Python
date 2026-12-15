@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Malgun Gothic", sans-serif;
+  background: #f3f5f8;
+  color: #222;
+}
+
+header {
+  background: #1f4e79;
+  color: white;
+  padding: 18px 28px;
+}
+
+header p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  padding: 20px 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.panel h2 {
+  font-size: 15px;
+  margin: 18px 0 8px;
+  color: #1f4e79;
+}
+
+.panel h2:first-child {
+  margin-top: 0;
+}
+
+button {
+  background: #1f4e79;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #163a5c;
+}
+
+button:disabled {
+  background: #999;
+  cursor: wait;
+}
+
+button.sub {
+  background: #e8eef5;
+  color: #1f4e79;
+}
+
+button.sub:hover {
+  background: #d5e1ee;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid #ccd3dc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.result {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #555;
+  background: #f7f9fb;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.doc-list {
+  margin-top: 8px;
+  font-size: 12px;
+  max-height: 160px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.doc-list li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.doc-list b {
+  color: #1f4e79;
+}
+
+.search-item {
+  margin-top: 8px;
+  font-size: 12px;
+  background: #f7f9fb;
+  border-left: 3px solid #1f4e79;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.search-item .score {
+  float: right;
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* 챗봇 영역 */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 130px);
+}
+
+.mode {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  background: #f7f9fb;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.msg.user {
+  background: #1f4e79;
+  color: white;
+  margin-left: auto;
+}
+
+.msg.bot {
+  background: white;
+  border: 1px solid #e1e6ec;
+}
+
+.msg.loading {
+  color: #888;
+  font-style: italic;
+}
+
+.tools {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-badge {
+  background: #fff4e0;
+  color: #b9770e;
+  border: 1px solid #f5cba7;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.refs {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #777;
+}
+
+.examples {
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip {
+  background: #e8eef5;
+  color: #1f4e79;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.chip:hover {
+  background: #d5e1ee;
+}
+
+/* REST 6) 기억 에이전트 */
+.mode {
+  align-items: center;
+}
+
+.reset {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.thread-info {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 8px;
+}
